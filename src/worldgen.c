@@ -179,9 +179,10 @@ uint8_t getTerrainAtFromCache (int x, int y, int z, int rx, int rz, ChunkAnchor 
       if (feature.y < 64) break;
 
       // Handle tree stem and the dirt under it
+      uint8_t birch = feature.x & 1;
       if (x == feature.x && z == feature.z) {
         if (y == feature.y - 1) return B_dirt;
-        if (y >= feature.y && y < feature.y - feature.variant + 6) return B_oak_log;
+        if (y >= feature.y && y < feature.y - feature.variant + 6) return B_oak_log + birch;
       }
 
       // Get X/Z distance from center of tree
@@ -191,11 +192,11 @@ uint8_t getTerrainAtFromCache (int x, int y, int z, int rx, int rz, ChunkAnchor 
       // Generate leaf clusters
       if (dx < 3 && dz < 3 && y > feature.y - feature.variant + 2 && y < feature.y - feature.variant + 5) {
         if (y == feature.y - feature.variant + 4 && dx == 2 && dz == 2) break;
-        return B_oak_leaves;
+        return B_oak_leaves + birch;
       }
       if (dx < 2 && dz < 2 && y >= feature.y - feature.variant + 5 && y <= feature.y - feature.variant + 6) {
         if (y == feature.y - feature.variant + 6 && dx == 1 && dz == 1) break;
-        return B_oak_leaves;
+        return B_oak_leaves + birch;
       }
 
       // Since we're sure that we're above sea level and in a plains biome,

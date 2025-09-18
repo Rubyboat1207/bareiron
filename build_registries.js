@@ -19,7 +19,7 @@ const blockToItemOverrides = {
 // Blacklisted block name strings
 const blockBlacklist = [
   "spruce_",
-  "birch_",
+  // "birch_",
   "jungle_",
   "acacia_",
   "dark_oak_",
@@ -60,7 +60,7 @@ const blockWhitelist = [
   "composter",
   "coal_block",
   "copper_ore",
-  "copper_block"
+  "copper_block",
 ];
 
 // Currently, only 4 biome types are supported, excluding "beach"
